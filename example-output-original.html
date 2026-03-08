@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv cs.AI - 教学论文</title>
+    <style>
+        /* 杂志排版风格 - 彩色色块 */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, #e8f4f8 100%);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: var(--dark);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        /* 大标题彩色块 */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: 700;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 15px;
+        }
+        /* 多栏内容区 */
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--light);
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+        }
+        /* 核心要点 - 双色块 */
+        .highlight-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .highlight-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .highlight-item h3 {
+            color: var(--secondary);
+            margin-top: 0;
+            font-size: 1.1em;
+        }
+        /* 优缺点 - 对比色块 */
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .pros {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .cons {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .pros h3 { color: #155724; }
+        .cons h3 { color: #721c24; }
+        /* 页脚 */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        /* 目录导航 */
+        .toc {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .toc h3 {
+            margin-top: 0;
+            color: var(--dark);
+        }
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .toc a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        /* 错误占位页样式 */
+        .error-page {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .error-page h1 {
+            color: #721c24;
+        }
+        .error-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 大标题区 -->
+        <div class="header">
+            <h1>arXiv cs.AI</h1>
+            <div class="subtitle">https://arxiv.org/list/cs.AI/recent</div>
+        </div>
+
+        <!-- 目录导航 -->
+        <div class="content">
+            <div class="toc">
+                <h3>📑 目录导航</h3>
+                <ul>
+                    <li><a href="#overview">一、网站概述</a></li>
+                    <li><a href="#highlights">二、核心要点与亮点</a></li>
+                    <li><a href="#scenarios">三、典型使用场景</a></li>
+                    <li><a href="#evaluation">四、优缺点评估</a></li>
+                    <li><a href="#conclusion">五、总结与建议</a></li>
+                </ul>
+            </div>
+
+            <!-- 网站概述 -->
+            <div class="section" id="overview">
+                <h2><span class="section-icon">1</span> 网站概述</h2>
+                <p>arXiv cs.AI 是康奈尔大学运营的 arXiv 预印本平台中专注于人工智能（Artificial Intelligence）领域的板块。该页面展示计算机科学人工智能类别下最新提交的学术论文列表，每日更新，涵盖全球研究者提交的未经过同行评审的前沿研究成果。目前该类别已累计收录超过1195篇论文，是AI研究者获取最新学术动态的重要渠道。</p>
+            </div>
+
+            <!-- 核心要点 -->
+            <div class="section" id="highlights">
+                <h2><span class="section-icon">2</span> 核心要点与亮点</h2>
+                <div class="highlight-box">
+                    <div class="highlight-item">
+                        <h3>✨ 核心功能</h3>
+                        <p>提供AI领域最新论文的标题、作者、摘要和分类信息；支持PDF、HTML和其他格式下载；可按日期浏览（Fri, Thu, Wed, Tue, Mon）；提供高级搜索功能，支持按标题、作者、摘要、期刊引用、DOI等多维度检索。</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h3>🎯 技术亮点</h3>
+                        <p>开放获取（Open Access）模式，所有论文免费下载；与Cornell University合作运营，获得Simons Foundation等机构支持；支持邮件订阅，用户可订阅每日最新论文推送；论文涵盖机器学习、自然语言处理、计算机视觉等多个AI子领域。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用场景 -->
+            <div class="section" id="scenarios">
+                <h2><span class="section-icon">3</span> 典型使用场景</h2>
+                <ul>
+                    <li><strong>学术研究跟踪</strong>：研究人员每日浏览最新论文列表，跟踪AI领域的前沿进展和研究趋势</li>
+                    <li><strong>文献检索与引用</strong>：通过高级搜索功能查找特定主题的相关论文，获取PDF全文用于研究和引用</li>
+                    <li><strong>论文投稿与发布</strong>：研究者将自己的研究成果以预印本形式发布到arXiv，快速获得学术社区的反馈和认可</li>
+                </ul>
+            </div>
+
+            <!-- 优缺点 -->
+            <div class="section" id="evaluation">
+                <h2><span class="section-icon">4</span> 优缺点评估</h2>
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h3>✅ 优点</h3>
+                        <ul>
+                            <li>免费开放获取，无付费墙限制，全球研究者平等访问</li>
+                            <li>更新频率高，每日更新最新研究成果，时效性强</li>
+                            <li>涵盖范围广泛，包含机器学习、多智能体系统、计算语言学等多个子领域</li>
+                            <li>支持多种下载格式（PDF/HTML）和邮件订阅服务</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h3>⚠️ 缺点/局限</h3>
+                        <ul>
+                            <li>未经同行评审，论文质量参差不齐，需要读者自行甄别</li>
+                            <li>界面设计较为传统，缺乏现代化的视觉呈现和交互体验</li>
+                            <li>信息量巨大（每日50+篇新论文），容易造成信息过载</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 总结 -->
+            <div class="section" id="conclusion">
+                <h2><span class="section-icon">5</span> 总结与建议</h2>
+                <p>arXiv cs.AI 是全球AI研究者不可或缺的重要学术资源平台。对于希望跟踪人工智能前沿动态的研究者、学生和从业者，建议定期浏览该网站或订阅邮件推送，关注感兴趣的主题标签。使用时需注意预印本论文未经同行评审的特点，建议将arXiv作为获取最新研究灵感的渠道，但引用时优先选择已发表在正式期刊或会议上的版本。对于初学者，可结合其他学术数据库（如Google Scholar、Semantic Scholar）进行交叉验证和深入学习。</p>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>📝 生成时间: 2026-03-08 | 🔗 <a href="https://arxiv.org/list/cs.AI/recent" target="_blank">访问原始网站</a></p>
+            <p>⚡️ 使用缓存: 是（外部链接数据）</p>
+        </div>
+    </div>
+</body>
+</html>
